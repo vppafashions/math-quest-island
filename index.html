@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Quest Island | Milan Games</title>
+  <meta name="description" content="Math Quest Island by Milan Games — colorful practice for place value, abacus, and word problems." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="stars" id="stars"></div>
+  </div>
+
+  <header class="brand-bar">
+    <a class="brand-logo" href="./" aria-label="Milan Games home">
+      <img src="logo.svg" alt="Milan Games" width="180" height="54" />
+    </a>
+  </header>
+
+  <div class="app" id="app">
+    <!-- WELCOME -->
+    <section class="screen active" id="screen-welcome" data-screen="welcome">
+      <div class="welcome-card">
+        <div class="brand-lockup">
+          <img class="welcome-logo" src="logo.svg" alt="Milan Games" width="220" height="66" />
+        </div>
+        <div class="mascot" id="mascot" aria-hidden="true">
+          <div class="mascot-body">
+            <div class="mascot-face">
+              <span class="eye left"></span>
+              <span class="eye right"></span>
+              <span class="mouth"></span>
+            </div>
+          </div>
+          <div class="mascot-float">+</div>
+        </div>
+        <p class="badge">Math Quest Island · Milan Games</p>
+        <h1>Ready for a number adventure?</h1>
+        <p class="lead">Practice fill-in-the-blanks, place value, abacus, and word problems. Earn stars, get instant feedback, and beat the boss challenge!</p>
+        <label class="name-field">
+          <span>What is your name, explorer?</span>
+          <input type="text" id="player-name" placeholder="Type your name" maxlength="20" autocomplete="off" />
+        </label>
+        <button class="btn btn-primary btn-xl" id="btn-start">
+          <span>Start Adventure</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="welcome-meta">
+          <span>48 challenges</span>
+          <span>Hints available</span>
+          <span>Star rewards</span>
+        </div>
+        <p class="brand-footer">Made with care by <strong>Milan Games</strong></p>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="screen" id="screen-map" data-screen="map">
+      <header class="topbar">
+        <div class="player-chip">
+          <span class="avatar" id="avatar-letter">M</span>
+          <span id="display-name">Explorer</span>
+        </div>
+        <div class="stats">
+          <div class="stat stars" title="Stars">
+            <span class="stat-icon">★</span>
+            <span id="star-count">0</span>
+          </div>
+          <div class="stat score" title="Score">
+            <span class="stat-icon">◆</span>
+            <span id="score-count">0</span>
+          </div>
+          <div class="stat progress" title="Progress">
+            <span id="progress-count">0/48</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="map-header">
+        <h2>Choose a trail</h2>
+        <p>Pick any island. Finish all trails to unlock the celebration!</p>
+      </div>
+
+      <div class="island-grid" id="island-grid"></div>
+
+      <div class="map-footer">
+        <button class="btn btn-ghost" id="btn-review">Review answers</button>
+        <button class="btn btn-secondary" id="btn-results" disabled>See final score</button>
+      </div>
+    </section>
+
+    <!-- QUESTION -->
+    <section class="screen" id="screen-question" data-screen="question">
+      <header class="topbar compact">
+        <button class="btn btn-icon" id="btn-back-map" aria-label="Back to map">←</button>
+        <div class="q-meta">
+          <span class="q-island" id="q-island">Fill Blanks</span>
+          <span class="q-num" id="q-num">1 / 6</span>
+        </div>
+        <div class="stat stars tiny">
+          <span class="stat-icon">★</span>
+          <span id="star-count-q">0</span>
+        </div>
+      </header>
+
+      <div class="question-stage">
+        <div class="lives" id="lives" aria-label="Attempts left"></div>
+        <div class="question-card" id="question-card">
+          <div class="q-type-pill" id="q-type">Fill in the blank</div>
+          <h2 class="q-prompt" id="q-prompt"></h2>
+          <p class="q-hint-text" id="q-hint-text" hidden></p>
+          <div class="q-body" id="q-body"></div>
+          <div class="q-actions">
+            <button class="btn btn-ghost" id="btn-hint">Need a hint?</button>
+            <div class="q-actions-right">
+              <button class="btn btn-skip" id="btn-skip" type="button">Skip →</button>
+              <button class="btn btn-primary" id="btn-check">Check answer</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback" id="feedback" hidden>
+          <div class="feedback-icon" id="feedback-icon"></div>
+          <h3 id="feedback-title"></h3>
+          <p id="feedback-msg"></p>
+          <div class="feedback-explain" id="feedback-explain"></div>
+          <button class="btn btn-primary" id="btn-next">Next challenge</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEW -->
+    <section class="screen" id="screen-review" data-screen="review">
+      <header class="topbar compact">
+        <button class="btn btn-icon" id="btn-back-map-2" aria-label="Back to map">←</button>
+        <h2 class="topbar-title">Answer Key & Tips</h2>
+      </header>
+      <div class="review-list" id="review-list"></div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="screen" id="screen-results" data-screen="results">
+      <div class="results-card">
+        <div class="trophy" id="trophy">🏆</div>
+        <h1 id="results-title">Amazing work!</h1>
+        <p id="results-sub">You completed Math Quest Island.</p>
+        <div class="results-stats">
+          <div class="r-stat">
+            <strong id="r-stars">0</strong>
+            <span>Stars</span>
+          </div>
+          <div class="r-stat">
+            <strong id="r-score">0</strong>
+            <span>Points</span>
+          </div>
+          <div class="r-stat">
+            <strong id="r-correct">0</strong>
+            <span>Correct</span>
+          </div>
+        </div>
+        <div class="results-badge" id="results-badge"></div>
+        <div class="results-actions">
+          <button class="btn btn-primary" id="btn-replay">Play again</button>
+          <button class="btn btn-secondary" id="btn-review-end">Study answers</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

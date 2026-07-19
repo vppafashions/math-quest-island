@@ -2,7 +2,15 @@
 
 An animated, colorful practice website by **Milan Games** — built for kids’ math test practice (place value, abacus, word problems, and more).
 
-## How to open
+## Live site
+
+**https://math-adventure-ten.vercel.app**
+
+## Repository
+
+**https://github.com/vppafashions/math-quest-island**
+
+## How to open locally
 
 1. Open the folder `math-adventure`
 2. Double-click **`index.html`** (opens in your browser)
